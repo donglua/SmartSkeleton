@@ -59,6 +59,7 @@
                         android:layout_height="64dp"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
                         app:skeletonRadius="32dp"
                         tools:src="@drawable/ic_person"/>
 
@@ -71,9 +72,7 @@
                         android:textStyle="bold"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toEndOf="@id/iv_avatar"
-                        app:layout_constraintTop_toTopOf="@id/iv_avatar"
-                        app:layout_constraintBottom_toTopOf="@id/tv_bio"
-                        app:layout_constraintVertical_chainStyle="packed"
+                        app:layout_constraintTop_toTopOf="parent"
                         app:skeletonRadius="4dp"
                         tools:text="John Doe"/>
 
@@ -88,7 +87,7 @@
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toEndOf="@id/iv_avatar"
                         app:layout_constraintTop_toBottomOf="@id/tv_name"
-                        app:layout_constraintBottom_toBottomOf="@id/iv_avatar"
+                        app:layout_constraintBottom_toBottomOf="parent"
                         app:skeletonRadius="4dp"
                         tools:text="Android Developer"/>
 
@@ -171,7 +170,8 @@
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/cl_extension_container"
                     android:layout_width="match_parent"
-                    android:layout_height="100dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="100dp"
                     android:background="#F5F5F5"
                     android:padding="16dp">
 
