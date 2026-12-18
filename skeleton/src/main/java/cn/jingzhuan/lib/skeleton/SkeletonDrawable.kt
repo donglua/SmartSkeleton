@@ -17,9 +17,17 @@ import android.view.animation.LinearInterpolator
 class SkeletonDrawable(
     private val baseColor: Int = 0xFFE0E0E0.toInt(),
     private val highlightColor: Int = 0xFFEEEEEE.toInt(),
-    private val cornerRadius: Float = 0f,
+    private var cornerRadius: Float = 0f,
     private val shimmerDuration: Long = 1000L
 ) : Drawable(), Animatable {
+
+    /** Updates corner radius (in px), e.g. after a density or display-size change. */
+    internal fun updateCornerRadius(radiusPx: Float) {
+        if (cornerRadius != radiusPx) {
+            cornerRadius = radiusPx
+            invalidateSelf()
+        }
+    }
 
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val boundsRect = RectF()

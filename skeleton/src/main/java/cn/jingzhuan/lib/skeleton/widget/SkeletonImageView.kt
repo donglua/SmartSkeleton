@@ -15,6 +15,10 @@ class SkeletonImageView @JvmOverloads constructor(
 
     override var isSkeletonShown: Boolean = false
     override var skeletonCornerRadius: Float = 8f
+        set(value) {
+            field = value
+            cachedSkeletonDrawable?.updateCornerRadius(value)
+        }
     private var skeletonBaseColor: Int = -0x1f1f20
     private var skeletonHighlightColor: Int = -0x111112
 
@@ -52,6 +56,8 @@ class SkeletonImageView @JvmOverloads constructor(
                 highlightColor = skeletonHighlightColor,
                 cornerRadius = skeletonCornerRadius
             )
+        } else {
+            cachedSkeletonDrawable?.updateCornerRadius(skeletonCornerRadius)
         }
         background = cachedSkeletonDrawable
         cachedSkeletonDrawable?.start()
